@@ -1,7 +1,7 @@
 1、resort the protocols in server selected protocols for http2 negotiating, the server can disable the upgrade for http2.
 modify class ALPNServerConnection
 
- List<String> sortedProtocols = new LinkedList<String>();
+` List<String> sortedProtocols = new LinkedList<String>();
         Iterator<String> it = serverProtocols.iterator();
         while (it.hasNext())
         {
@@ -32,7 +32,7 @@ modify class ALPNServerConnection
                 negotiated = serverProtocol;
                 break;
             }
-        }
+        }`
 
 
 2、this this test.
