@@ -97,3 +97,120 @@ The negotiated protocol: h2
           (last_stream_id=0, error_code=NO_ERROR(0x00), opaque_data(0)=[])
 ```
 
+for curl supported http2, the client offer h2 and http1.1, jetty server chooses the http1.1 first.
+```
+curl --http2 https://127.0.0.1:8443 -vk
+* Rebuilt URL to: https://127.0.0.1:8443/
+*   Trying 127.0.0.1...
+* Connected to 127.0.0.1 (127.0.0.1) port 8443 (#0)
+* ALPN, offering h2
+* ALPN, offering http/1.1
+* Cipher selection: ALL:!EXPORT:!EXPORT40:!EXPORT56:!aNULL:!LOW:!RC4:@STRENGTH
+* successfully set certificate verify locations:
+*   CAfile: /etc/ssl/certs/ca-certificates.crt
+  CApath: none
+* TLSv1.2 (OUT), TLS header, Certificate Status (22):
+* TLSv1.2 (OUT), TLS handshake, Client hello (1):
+* TLSv1.2 (IN), TLS handshake, Server hello (2):
+* TLSv1.2 (IN), TLS handshake, Certificate (11):
+* TLSv1.2 (IN), TLS handshake, Server key exchange (12):
+* TLSv1.2 (IN), TLS handshake, Server finished (14):
+* TLSv1.2 (OUT), TLS handshake, Client key exchange (16):
+* TLSv1.2 (OUT), TLS change cipher, Client hello (1):
+* TLSv1.2 (OUT), TLS handshake, Finished (20):
+* TLSv1.2 (IN), TLS change cipher, Client hello (1):
+* TLSv1.2 (IN), TLS handshake, Finished (20):
+* SSL connection using TLSv1.2 / ECDHE-RSA-AES128-GCM-SHA256
+* ALPN, server accepted to use http/1.1
+* Server certificate:
+*  subject: C=Unknown; ST=Unknown; L=Unknown; O=Mort Bay Consulting Pty. Ltd.; OU=Jetty; CN=jetty.eclipse.org
+*  start date: May 20 11:38:03 2015 GMT
+*  expire date: Aug 18 11:38:03 2015 GMT
+*  issuer: C=Unknown; ST=Unknown; L=Unknown; O=Mort Bay Consulting Pty. Ltd.; OU=Jetty; CN=jetty.eclipse.org
+*  SSL certificate verify result: self signed certificate (18), continuing anyway.
+> GET / HTTP/1.1
+> Host: 127.0.0.1:8443
+> User-Agent: curl/7.48.0
+> Accept: */*
+> 
+< HTTP/1.1 200 OK
+< Last-Modified: Fri, 07 Dec 2018 05:52:40 GMT
+< Content-Type: text/html
+< Accept-Ranges: bytes
+< Content-Length: 2725
+< Server: Jetty(9.4.10.v20180503)
+< 
+<html xmlns=\ "http://www.w3.org/1999/xhtml\" xml:lang=\"en\">
+<head>
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="no-cache,no-store">
+<META HTTP-EQUIV="Content-Script-Type" CONTENT="text/javascript">
+<title>Welcome to Jetty-9</title>
+<style type="text/css" title="jetty">
+@import url(jetty.css);
+</style>
+</head>
+<body>
+
+  <div id="header"></div>
+
+  <div id="content">
+    <h1>Welcome to Jetty 9</h1>
+
+    <p>
+      The Jetty project is a 100% Java <a
+        href="http://en.wikipedia.org/wiki/Java_Servlet">Servlet</a>
+      Container which supports asynchronous server and client
+      implementations of the <a href="http://en.wikipedia.org/wiki/HTTP">HTTP</a>,
+      <a href="http://en.wikipedia.org/wiki/WebSocket">Websocket</a> and <a
+        href="http://en.wikipedia.org/wiki/HTTP/2">HTTP/2</a> protocols. The
+      project is 100% <a href="http://en.wikipedia.org/wiki/Open_source">Open Source</a> and hosted by the <a href="http://www.eclipse.org">Eclipse Foundation</a> at <a href="http://www.eclipse.org/jetty/">http://www.eclipse.org/jetty</a>.
+    </p>
+  </div>
+
+  <div id="links">
+    <table>
+      <tr>
+        <td>
+          <h2>examples ...</h2>
+          <ul>
+            <li><a href="/test/">Test Jetty Webapp</a></li>
+            <li><a href="/async-rest/">Async Rest</a></li>
+            <li><a href="/test-jaas/">JAAS Test</a></li>
+            <li><a href="/test-jndi/">JNDI Test</a></li>
+            <li><a href="/test-spec/">Servlet 3.1 Test</a></li>
+            <li><a href="/oldContextPath/">Redirected Context</a></li>
+          </ul>
+        </td>
+        <td>
+          <h2>information ...</h2>
+          <ul>
+            <li><a href="http://www.eclipse.org/jetty/">Jetty Homepage</a></li>
+            <li><a href="http://www.eclipse.org/jetty/documentation/current">Jetty Documentation</a> (<a href="/doc/">local</a>)</li>
+            <li><a href="/proxy/current/">Javadoc</a> (via transparent proxy)</li>
+            <li><a
+              href="http://www.eclipse.org/jetty/powered">Jetty Powered</a></li>
+          </ul>
+        </td>
+        <td>
+          <h2>getting&nbsp;help ...</h2>
+          <ul>
+            <li><a href="http://www.eclipse.org/jetty/mailinglists.php">Mailing lists @ eclipse</a></li>
+            <li><a href="http://www.webtide.com/advice/">Developer Advice</a></li>
+            <li><a href="http://www.webtide.com/development">Custom Development</a></li>
+            <li><a href="http://www.webtide.com/support">Production support</a></li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div id='blog'>
+    <h1>Jetty Blog</h1>
+    <iframe src="https://webtide.com/blog.jsp" />
+  </div>
+</body>
+</html>
+* Connection #0 to host 127.0.0.1 left intact
+
+```
