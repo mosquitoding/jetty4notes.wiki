@@ -28,7 +28,6 @@ modify class ALPNServerConnection
                         LOG.debug("Protocol {} not acceptable to {} for {}/{} on {}", serverProtocol, factory, tlsProtocol, tlsCipher, getEndPoint());
                     continue;
                 }
-
                 negotiated = serverProtocol;
                 break;
             }
